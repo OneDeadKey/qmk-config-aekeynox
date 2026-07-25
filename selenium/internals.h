@@ -194,8 +194,8 @@
 #endif
 
 // Symbols layer thumb for accessing numbers
-// ZMK uses NUM_LAYER which is NUM_ROW_LAYER with VIM_NAVIGATION, NAV_NUM_LAYER otherwise
-#ifdef VIM_NAVIGATION
+// ZMK uses NUM_LAYER which is NUM_ROW_LAYER with SYM_NUM_ROW or VIM_NAVIGATION, NAV_NUM_LAYER otherwise
+#if defined VIM_NAVIGATION || defined SYM_NUM_ROW
 #    define _SE_NUM _num_row
 #else
 #    define _SE_NUM _nav_num

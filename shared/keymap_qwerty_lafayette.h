@@ -79,3 +79,73 @@
 #define QL_RABK S(KC_NUBS) // > is Shift+NUBS
 #define QL_SCLN S(KC_COMM) // ; is Shift+Comma
 #define QL_COLN S(KC_DOT)  // : is Shift+Dot
+
+
+#ifdef KB_LAYOUT_ALTGR_PASSTHROUGH
+    // Symbol layer, ODK ALTGR pass-through
+    #undef QL_CIRC
+    #undef QL_LABK
+    #undef QL_RABK
+    #undef QL_DLR
+    #undef QL_PERC
+    #undef QL_AT
+    #undef QL_AMPR
+    #undef QL_ASTR
+    #undef QL_QUOT
+    #undef QL_GRV
+
+    #undef QL_LCBR
+    #undef QL_LPRN
+    #undef QL_RPRN
+    #undef QL_RCBR
+    #undef QL_EQL
+    #undef QL_BSLS
+    #undef QL_PLUS
+    #undef QL_MINS
+    #undef QL_SLSH
+    #undef QL_DQUO
+
+    #undef QL_TILD
+    #undef QL_LBRC
+    #undef QL_RBRC
+    #undef QL_UNDS
+    #undef QL_HASH
+    #undef QL_PIPE
+    #undef QL_EXLM
+    #undef QL_SCLN
+    #undef QL_COLN
+    #undef QL_QUES
+
+    #define QL_CIRC ALGR(KC_Q)
+    #define QL_LABK ALGR(KC_W)
+    #define QL_RABK ALGR(KC_E)
+    #define QL_DLR  ALGR(KC_R)
+    #define QL_PERC ALGR(KC_T)
+    #define QL_AT   ALGR(KC_Y)
+    #define QL_AMPR ALGR(KC_U)
+    #define QL_ASTR ALGR(KC_I)
+    #define QL_QUOT ALGR(KC_O)
+    #define QL_GRV  ALGR(KC_P)
+
+    #define QL_LCBR ALGR(KC_A)
+    #define QL_LPRN ALGR(KC_S)
+    #define QL_RPRN ALGR(KC_D)
+    #define QL_RCBR ALGR(KC_F)
+    #define QL_EQL  ALGR(KC_G)
+    #define QL_BSLS ALGR(KC_H)
+    #define QL_PLUS ALGR(KC_J)
+    #define QL_MINS ALGR(KC_K)
+    #define QL_SLSH ALGR(KC_L)
+    #define QL_DQUO ALGR(KC_SCLN)
+
+    #define QL_TILD ALGR(KC_Z)
+    #define QL_LBRC ALGR(KC_X)
+    #define QL_RBRC ALGR(KC_C)
+    #define QL_UNDS ALGR(KC_V)
+    #define QL_HASH ALGR(KC_B)
+    #define QL_PIPE ALGR(KC_N)
+    #define QL_EXLM ALGR(KC_M)
+    #define QL_SCLN ALGR(KC_COMM)
+    #define QL_COLN ALGR(KC_DOT)
+    #define QL_QUES ALGR(KC_SLSH)
+#endif

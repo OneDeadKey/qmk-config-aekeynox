@@ -123,3 +123,73 @@
 #define EL_OGON ALGR(S(EL_MINS)) // ˛ (dead)
 #define EL_DCLN ALGR(S(EL_G))    // cédille ronde (dead)
 #define EL_BREV ALGR(S(EL_K))    // ˘ (dead)
+
+
+#ifdef KB_LAYOUT_ALTGR_PASSTHROUGH
+    // Symbol layer, ODK ALTGR pass-through
+    #undef EL_CIRC
+    #undef EL_LABK
+    #undef EL_RABK
+    #undef EL_DLR
+    #undef EL_PERC
+    #undef EL_AT
+    #undef EL_AMPR
+    #undef EL_ASTR
+    #undef EL_QUOT
+    #undef EL_GRV
+
+    #undef EL_LCBR
+    #undef EL_LPRN
+    #undef EL_RPRN
+    #undef EL_RCBR
+    #undef EL_EQL
+    #undef EL_BSLS
+    #undef EL_PLUS
+    #undef EL_MINS
+    #undef EL_SLSH
+    #undef EL_DQUO
+
+    #undef EL_TILD
+    #undef EL_LBRC
+    #undef EL_RBRC
+    #undef EL_UNDS
+    #undef EL_HASH
+    #undef EL_PIPE
+    #undef EL_EXLM
+    #undef EL_SCLN
+    #undef EL_COLN
+    #undef EL_QUES
+
+    #define EL_CIRC ALGR(KC_Q)
+    #define EL_LABK ALGR(KC_W)
+    #define EL_RABK ALGR(KC_E)
+    #define EL_DLR  ALGR(KC_R)
+    #define EL_PERC ALGR(KC_T)
+    #define EL_AT   ALGR(KC_Y)
+    #define EL_AMPR ALGR(KC_U)
+    #define EL_ASTR ALGR(KC_I)
+    #define EL_QUOT ALGR(KC_O)
+    #define EL_GRV  ALGR(KC_P)
+
+    #define EL_LCBR ALGR(KC_A)
+    #define EL_LPRN ALGR(KC_S)
+    #define EL_RPRN ALGR(KC_D)
+    #define EL_RCBR ALGR(KC_F)
+    #define EL_EQL  ALGR(KC_G)
+    #define EL_BSLS ALGR(KC_H)
+    #define EL_PLUS ALGR(KC_J)
+    #define EL_MINS ALGR(KC_K)
+    #define EL_SLSH ALGR(KC_L)
+    #define EL_DQUO ALGR(KC_SCLN)
+
+    #define EL_TILD ALGR(KC_Z)
+    #define EL_LBRC ALGR(KC_X)
+    #define EL_RBRC ALGR(KC_C)
+    #define EL_UNDS ALGR(KC_V)
+    #define EL_HASH ALGR(KC_B)
+    #define EL_PIPE ALGR(KC_N)
+    #define EL_EXLM ALGR(KC_M)
+    #define EL_SCLN ALGR(KC_COMM)
+    #define EL_COLN ALGR(KC_DOT)
+    #define EL_QUES ALGR(KC_SLSH)
+#endif

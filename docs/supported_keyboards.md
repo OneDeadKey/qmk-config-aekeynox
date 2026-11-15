@@ -22,6 +22,7 @@ The following physical layouts are supported:
 - `LAYOUT` on Lily58 (all variants: `rev1`, `light`, `lite_rev3`, `glow_enc`, `r2g` — see [Lily58](#lily58))
 - `LAYOUT` on Sofle (all variants: `sofle/rev1`, `sofle/keyhive`, `sofle_choc`, `sofle_pico`, `splitkb/aurora/sofle_v2`, `mechboards/sofle/pro`, `keebart/sofle_choc_pro` — see [Sofle](#sofle))
 - `LAYOUT` on Silakka54 (top row is an [upper row](#upper-row))
+- `LAYOUT_ergodox_pretty` (22 keys beyond the spec — see [Ergodox](#ergodox))
 
 If your keyboard is not listed, you can add its layout to `shared/layouts.h` or [open an issue](https://github.com/OneDeadKey/qmk-config-aekeynox/issues) for help.
 
@@ -37,6 +38,29 @@ Override in your keymap's `options.h`:
 #define UR_OL  KC_EQL   // left  outer key
 #define UR_1   KC_1     // … UR_2 … UR_9, UR_0
 #define UR_OR  KC_MINS  // right outer key
+```
+
+## Outer column
+
+Selenium is a 42-key spec, no 6th column. Still, for boards with a 6th outer column, the keymap does carry an extra `OC_*` outer column.
+
+Defaults to :
+
+| Left | Right|
+|-------------|--------------|
+| `tab`| `backspace` |
+| `escape` | `enter` |
+| `left shift` | `right shift` |
+
+Override in your keymap's `options.h`:
+
+```c
+#define OC_TL  KC_TAB   // top left
+#define OC_TR  KC_BSPC  // top right
+#define OC_ML  KC_ESC   // middle left
+#define OC_MR  KC_ENT   // middle right
+#define OC_BL  KC_LSFT  // bottom left
+#define OC_BR  KC_RSFT  // bottom right
 ```
 
 `XX` makes a key inert.
@@ -160,3 +184,73 @@ The bottom row has one 2u key per side, and the keymap uses Selenium thumb keys.
 | 2×2           | `#define FOUR_THUMB_KEYS` | x3, 2u      | 2u, x8       | `HT_TWO_THUMB_KEYS` |
 
 The remaining bottom-row keys use the [Planck MIT / Preonic 1x2uC](#planck-mit--preonic-1x2uc) `ODK_EXT_BOTTOM_*` macros, numbered from the outer edge: `L1`–`L2` / `R2`–`R1` in 2×3, `L1`–`L3` / `R3`–`R1` in 2×2.
+
+## Ergodox
+
+78 keys, exposed  by  QMK as `LAYOUT_ergodox_pretty`: a 4x6 clusters with an additional 3 inner index keys, 5 bottom keys and 6 thumb keys per side. These keys are outside the Selenium spec, so they default to `KC_NO` (inert).
+
+- The [upper row](#upper-row) enabled by defining the `UR_xx` keys
+- The [outer column](#outer-column) enabled by defining the `OC_xx` keys
+- The 3 selenium thumb keys are mapped on the innermost bottom keys and the two 2u thumb keys : see the rationale[^ergodox-thumb]
+- The extra 3 inner index keys per side labelled `ODK_EXT_INNER_{L,R}{T,M,B}` 
+```c
+#define ODK_EXT_INNER_LT KC_NO
+#define ODK_EXT_INNER_LM KC_NO
+#define ODK_EXT_INNER_LB KC_NO
+
+#define ODK_EXT_INNER_RT KC_NO
+#define ODK_EXT_INNER_RM KC_NO
+#define ODK_EXT_INNER_RB KC_NO
+```
+- The extra 4 outer bottom keys per side labelled `ODK_EXT_BOTTOM_{L,R}{1..4}`
+```c
+#define ODK_EXT_BOTTOM_L1 KC_NO
+#define ODK_EXT_BOTTOM_L2 KC_NO
+#define ODK_EXT_BOTTOM_L3 KC_NO
+#define ODK_EXT_BOTTOM_L4 KC_NO
+
+#define ODK_EXT_BOTTOM_R1 KC_NO
+#define ODK_EXT_BOTTOM_R2 KC_NO
+#define ODK_EXT_BOTTOM_R3 KC_NO
+#define ODK_EXT_BOTTOM_R4 KC_NO
+```
+- The two upper thumb keys are labelled `ODK_EXT_THUMB_TOP_{L,R}{1,2}`
+- The two inner thumb keys are labellnd `ODK_EXT_THUMB_{MID,BOT}_{L,R}`
+
+```c
+#define ODK_EXT_THUMB_TOP_L1 KC_NO
+#define ODK_EXT_THUMB_TOP_L2 KC_NO
+#define ODK_EXT_THUMB_MID_L KC_NO
+#define ODK_EXT_THUMB_BOT_L KC_NO
+
+#define ODK_EXT_THUMB_TOP_R1 KC_NO
+#define ODK_EXT_THUMB_TOP_R2 KC_NO
+#define ODK_EXT_THUMB_MID_R KC_NO
+#define ODK_EXT_THUMB_BOT_R KC_NO
+```
+
+Left side visualisation :
+
+```c
+// ,------------------------------------------------------.
+// | UR_OL  | UR_1 | UR_2 | UR_3 | UR_4 | UR_5 | INNER_LT |
+// |--------+------+------+------+------+-----------------|
+// | LOUT1  | L21  | L22  | L23  | L24  | L25  | INNER_LM |
+// |--------+------+------+------+------+------|          |
+// | LOUT2  | L31  | L32  | L33  | L34  | L35  |----------|
+// |--------+------+------+------+------+------| INNER_LB |
+// | LOUT3  | L41  | L42  | L43  | L44  | L45  |          |
+// `--------+------+------+------+------+-----------------'
+//   |        BOTTOM_L{1..4}     | LT1  |
+//   `----------------------------------'
+//                                      ,-----------------.
+//                                      |TH_TOP_1|TH_TOP_2|
+//                               ,------|--------|--------|
+//                               |      |        | TH_MID |
+//                               | LT2  | LT3    |--------|
+//                               |      |        | TH_BOT |
+//                               `------------------------'
+```
+
+
+[^ergodox-thumb]: « The thumb keys placement may seem a bit strange at first glance, but based on my years with an ergodox, the innermost bottom keys are in reality way more accessible as thumb keys than index ones, akin to `Alt{Gr}` on a standard keyboard. The outermost bottom thumb key, while relatively accessible, puts the thumb on an almost right angle compared to the other fingers, and you can feel the extension through your wrist : I would not put a key used more than a couple times per hour on it. As much as I understand the oddity of this, I think using the 3 "official" thumbs instead of shifting them to the outside as proposed would hurt the ergonomics of the layout. » https://github.com/OneDeadKey/qmk-config-aekeynox/pull/44#discussion_r4592503862

@@ -78,3 +78,73 @@
 #define EG_LPRN ALGR(EG_A) // (
 #define EG_RPRN ALGR(EG_E) // )
 #define EG_EXLM ALGR(EG_D) // !
+
+
+#ifdef KB_LAYOUT_ALTGR_PASSTHROUGH
+    // Symbol layer, ODK ALTGR pass-through
+    #undef EG_CIRC
+    #undef EG_LABK
+    #undef EG_RABK
+    #undef EG_DLR
+    #undef EG_PERC
+    #undef EG_AT
+    #undef EG_AMPR
+    #undef EG_ASTR
+    #undef EG_QUOT
+    #undef EG_GRV
+
+    #undef EG_LCBR
+    #undef EG_LPRN
+    #undef EG_RPRN
+    #undef EG_RCBR
+    #undef EG_EQL
+    #undef EG_BSLS
+    #undef EG_PLUS
+    #undef EG_MINS
+    #undef EG_SLSH
+    #undef EG_DQUO
+
+    #undef EG_TILD
+    #undef EG_LBRC
+    #undef EG_RBRC
+    #undef EG_UNDS
+    #undef EG_HASH
+    #undef EG_PIPE
+    #undef EG_EXLM
+    #undef EG_SCLN
+    #undef EG_COLN
+    #undef EG_QUES
+
+    #define EG_CIRC ALGR(KC_Q)
+    #define EG_LABK ALGR(KC_W)
+    #define EG_RABK ALGR(KC_E)
+    #define EG_DLR  ALGR(KC_R)
+    #define EG_PERC ALGR(KC_T)
+    #define EG_AT   ALGR(KC_Y)
+    #define EG_AMPR ALGR(KC_U)
+    #define EG_ASTR ALGR(KC_I)
+    #define EG_QUOT ALGR(KC_O)
+    #define EG_GRV  ALGR(KC_P)
+
+    #define EG_LCBR ALGR(KC_A)
+    #define EG_LPRN ALGR(KC_S)
+    #define EG_RPRN ALGR(KC_D)
+    #define EG_RCBR ALGR(KC_F)
+    #define EG_EQL  ALGR(KC_G)
+    #define EG_BSLS ALGR(KC_H)
+    #define EG_PLUS ALGR(KC_J)
+    #define EG_MINS ALGR(KC_K)
+    #define EG_SLSH ALGR(KC_L)
+    #define EG_DQUO ALGR(KC_SCLN)
+
+    #define EG_TILD ALGR(KC_Z)
+    #define EG_LBRC ALGR(KC_X)
+    #define EG_RBRC ALGR(KC_C)
+    #define EG_UNDS ALGR(KC_V)
+    #define EG_HASH ALGR(KC_B)
+    #define EG_PIPE ALGR(KC_N)
+    #define EG_EXLM ALGR(KC_M)
+    #define EG_SCLN ALGR(KC_COMM)
+    #define EG_COLN ALGR(KC_DOT)
+    #define EG_QUES ALGR(KC_SLSH)
+#endif

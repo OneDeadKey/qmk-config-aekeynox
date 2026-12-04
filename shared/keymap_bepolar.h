@@ -64,3 +64,73 @@
 // Extra
 #define BL_COMM KC_G
 #define BL_DOT  KC_V
+
+
+#ifdef KB_LAYOUT_ALTGR_PASSTHROUGH
+    // Symbol layer, ODK ALTGR pass-through
+    #undef BL_CIRC
+    #undef BL_LABK
+    #undef BL_RABK
+    #undef BL_DLR
+    #undef BL_PERC
+    #undef BL_AT
+    #undef BL_AMPR
+    #undef BL_ASTR
+    #undef BL_QUOT
+    #undef BL_GRV
+
+    #undef BL_LCBR
+    #undef BL_LPRN
+    #undef BL_RPRN
+    #undef BL_RCBR
+    #undef BL_EQL
+    #undef BL_BSLS
+    #undef BL_PLUS
+    #undef BL_MINS
+    #undef BL_SLSH
+    #undef BL_DQUO
+
+    #undef BL_TILD
+    #undef BL_LBRC
+    #undef BL_RBRC
+    #undef BL_UNDS
+    #undef BL_HASH
+    #undef BL_PIPE
+    #undef BL_EXLM
+    #undef BL_SCLN
+    #undef BL_COLN
+    #undef BL_QUES
+
+    #define BL_CIRC ALGR(KC_Q)
+    #define BL_LABK ALGR(KC_W)
+    #define BL_RABK ALGR(KC_E)
+    #define BL_DLR  ALGR(KC_R)
+    #define BL_PERC ALGR(KC_T)
+    #define BL_AT   ALGR(KC_Y)
+    #define BL_AMPR ALGR(KC_U)
+    #define BL_ASTR ALGR(KC_I)
+    #define BL_QUOT ALGR(KC_O)
+    #define BL_GRV  ALGR(KC_P)
+
+    #define BL_LCBR ALGR(KC_A)
+    #define BL_LPRN ALGR(KC_S)
+    #define BL_RPRN ALGR(KC_D)
+    #define BL_RCBR ALGR(KC_F)
+    #define BL_EQL  ALGR(KC_G)
+    #define BL_BSLS ALGR(KC_H)
+    #define BL_PLUS ALGR(KC_J)
+    #define BL_MINS ALGR(KC_K)
+    #define BL_SLSH ALGR(KC_L)
+    #define BL_DQUO ALGR(KC_SCLN)
+
+    #define BL_TILD ALGR(KC_Z)
+    #define BL_LBRC ALGR(KC_X)
+    #define BL_RBRC ALGR(KC_C)
+    #define BL_UNDS ALGR(KC_V)
+    #define BL_HASH ALGR(KC_B)
+    #define BL_PIPE ALGR(KC_N)
+    #define BL_EXLM ALGR(KC_M)
+    #define BL_SCLN ALGR(KC_COMM)
+    #define BL_COLN ALGR(KC_DOT)
+    #define BL_QUES ALGR(KC_SLSH)
+#endif

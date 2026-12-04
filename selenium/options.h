@@ -23,6 +23,12 @@
 
 // #define MACOS
 
+// Uncomment the following line if you want the Symbols layer
+// to act as a pass-through for AltGr for the main 30 keys,
+// if your OS layout already implements it.
+
+// #define KB_LAYOUT_ALTGR_PASSTHROUGH
+
 /******************************************************************************
  * Hold-Taps
  ******************************************************************************/

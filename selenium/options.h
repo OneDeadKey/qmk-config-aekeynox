@@ -79,6 +79,12 @@
 
 // #define VIM_NAVIGATION
 
+// Uncomment the following line to set the Symbol+Shift layer
+// to give access to a full number row  + easy access to Shift+Number,
+// rather than a copy of the num-nav layer.
+
+// #define SYM_NUM_ROW
+
 // Uncomment the following line to enable shift as a pinky HRM.
 // Useful for combined shortcuts, but NOT MEANT to type text!
 

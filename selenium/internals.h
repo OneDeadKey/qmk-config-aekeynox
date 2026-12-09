@@ -210,6 +210,7 @@
 
 // Thumb key definitions
 // MOD_HOLD_KEYS: the non-sticky layer keys that pin held mods under ENABLE_MOD_HOLDS
+// SYM_SHIFT_ALTGR: RTHUMB_TUCK becomes Shift+AltGr when Shift is active
 #if defined HT_NONE
 #    define LTHUMB_TUCK   _ALT
 #    define LTHUMB_HOME   _CTL
@@ -224,6 +225,7 @@
 #    define LTHUMB_REACH  _GUI_T(_SE_REACH)
 #    define RTHUMB_REACH  _ALT_T(KC_ENT)
 #    define RTHUMB_TUCK   OSL(_symbols)
+#    define SYM_SHIFT_ALTGR
 #    define MOD_HOLD_KEYS RTHUMB_HOME
 #    ifdef LEFT_HAND_SPACE
 #        define LTHUMB_HOME _CTL_T(KC_SPC)
@@ -238,6 +240,7 @@
 #    define LTHUMB_REACH  LT(_fn_media, _SE_REACH)
 #    define RTHUMB_REACH  LT(_SE_EXTRA, KC_ENT)
 #    define RTHUMB_TUCK   OSL(_symbols)
+#    define SYM_SHIFT_ALTGR
 #    define MOD_HOLD_KEYS LTHUMB_HOME, RTHUMB_HOME, LTHUMB_REACH, RTHUMB_REACH
 #    ifdef LEFT_HAND_SPACE
 #        define LTHUMB_HOME LT(_SE_NAV, KC_SPC)

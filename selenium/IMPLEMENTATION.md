@@ -142,7 +142,7 @@ Some Selenium ZMK behaviors (custom or reconfigured native) have no direct QMK n
 | --------------------------------------------------------------- | ------------------------------------------ | ----------------------------------------------------------------------------------------------------------------------------- |
 | `EZ_SK(LSHIFT)` (Selenium custom: sticky key hold-tap)          | QMK native `OSM(MOD_LSFT)`                 | — (equivalent: QMK native `OSM()` is one-shot on tap and continuous modifier on hold)                                         |
 | `shift_caps` (Selenium custom: Shift→Caps Word morph)           | `SHIFT_CAPS` (Selenium QMK custom keycode) | — (equivalent: sticky Shift on tap, Caps Word toggle when Shift is already down)                                              |
-| `sym_shift_altgr` (Selenium custom: shift→AltGr morph)          | QMK native `OSL(_symbols)`                 | Shift morph: tapping shift doesn't switch to AltGr                                                                            |
+| `sym_shift_altgr` (Selenium custom: shift→AltGr morph)          | Custom logic on `OSL(_symbols)`            | — (equivalent: see [sym_shift_altgr](#sym_shift_altgr-shiftaltgr-morph) below)                                                |
 | `EZ_SL` (Selenium custom: hold=momentary, tap=one-shot layer)   | QMK native `OSL(_symbols)`                 | — (equivalent: QMK native `OSL()` provides one-shot on tap and momentary on hold)                                             |
 | `EZ_LSK(RALT)` (Selenium custom: sticky key on base layer)      | `LSK_RALT` (Selenium QMK custom keycode)   | — (equivalent: see [EZ_LSK(RALT)](#ez_lskralt-sticky-altgr-on-base-layer) below)                                              |
 | `magic_backspace` / `magic_space` (Selenium custom: mod-morphs) | Not implemented                            | See [Mod-morph decision](#mod-morph-magic_backspacemagic_space) below                                                         |
@@ -171,7 +171,7 @@ This sorts every aekeynox mod-morph into two buckets.
 - `vim_prev` / `vim_next` — both sides are plain keycodes, but fail condition 2: the un-morphed output is Alt+Left / Alt+Right and the morph triggers on that same held Alt (LGUI on Mac). Also branches per-OS (Alt+Left vs Cmd+`[`), which an override cannot do. Implemented as the `VIM_PREV` / `VIM_NEXT` custom keycodes (custom C in `keymap.c`, the manual equivalent of a key override's `custom_action`).
 - `shift_caps` — the un-morphed side is a sticky key, failing condition 1; the morphed side also triggers on the Shift the base side emits, failing condition 2. Implemented as the `SHIFT_CAPS` custom keycode.
 - `magic_backspace` / `magic_space` / `magic_backspace_34_keys` — layer-tap + sticky-combo, fail condition 1 (see [Mod-morph decision](#mod-morph-magic_backspacemagic_space)).
-- `sym_shift_altgr` / `sym_shift_altgr_inner` — nested morph + sticky-layer/sticky-key (see [sym_shift_altgr](#sym_shift_altgr-shiftaltgr-morph)).
+- `sym_shift_altgr` / `sym_shift_altgr_inner` — nested morph + sticky-layer/sticky-key. Implemented as custom logic on `OSL(_symbols)` in `process_record_user` (see [sym_shift_altgr](#sym_shift_altgr-shiftaltgr-morph)).
 - `dead_key` (bépo extra layer) — sticky-layer on the base side.
 - `bt_sel1_clr` (`TWO_LEVEL_KEY` instance) — Bluetooth behaviors.
 
@@ -214,20 +214,18 @@ Both approaches affect all instances of the keycode, not just the secondary thum
 In Selenium ZMK, `sym_shift_altgr` is a custom nested mod-morph (using ZMK native `zmk,behavior-mod-morph`) used as the right tuck thumb key (HT_THUMB_TAPS and HT_HOME_ROW_MODS variants):
 
 - Default: `EZ_SL(SYMBOLS_LAYER)` — one-shot/momentary symbols layer
-- When Shift is held: `EZ_SK(RALT)` — one-shot/hold AltGr (for typing accented characters via Ergol's AltGr layer)
-- When Ctrl/GUI/Alt is held: passes through to the symbols layer
+- When Shift is held: `EZ_SK(LS(RALT))` — one-shot/hold Shift+AltGr
+- When Ctrl/GUI/LAlt is held: `EZ_SL(SYMBOLS_LAYER)`, whatever Shift does
 
-The purpose: on Ergol, this lets you tap Shift (left tuck) then tap the symbol key (right tuck) to get AltGr instead of the symbol layer, giving access to accented characters.
+The purpose: tap Shift (left tuck), then the symbol key (right tuck), to get Shift+AltGr instead of the symbols layer. This gives access to the Shift+AltGr characters of the OS layout, such as the Ergo-L dead keys.
 
-This feature is **not implemented** in Selenium QMK. The right tuck thumb uses `OSL(_symbols)` unconditionally.
+In Selenium QMK, the right tuck stays QMK native `OSL(_symbols)` and custom logic in `process_record_user` intercepts it (`SYM_SHIFT_ALTGR`, set in `internals.h` for both flavors):
 
-### Why not implement it
-
-QMK has no native mod-morph behavior. The closest approach would be to intercept the QMK native `OSL(_symbols)` keypress in `process_record_user`, check if Shift is held via `get_mods()`, and send `OSM(MOD_RALT)` instead. However, `OSL()` is not easily interceptable as a custom keycode — it would require replacing it with a Selenium QMK custom keycode and reimplementing both the one-shot layer and the shift detection manually.
-
-### Decision
-
-The added complexity is not justified. Ergol users can still access AltGr via the dedicated `KC_RALT` key available on several layers. The shift→AltGr shortcut is a convenience, not a necessity.
+- Condition: Shift active (held or one-shot), no Ctrl/GUI/LAlt active (held or one-shot), and the key resolves from the base layer. The NumLock layer's `OSL(_symbols)` keeps the native behavior, matching ZMK's plain `EZ_SL(SYMBOLS_LAYER)` there.
+- Tap (`record->tap.count > 0`, resolved by QMK's tapping logic, hold-preferred): adds one-shot LShift+RAlt.
+- Hold: registers RAlt, plus the pending one-shot Shift, until release. A physically held Shift is left to its own key.
+- Release: intercepted too, so QMK's OSL release logic never runs for a morphed press.
+- Otherwise: native `OSL(_symbols)`.
 
 ## Insecable space
 

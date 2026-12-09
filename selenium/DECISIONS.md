@@ -14,8 +14,6 @@ Quick reference of implementation choices that may warrant discussion. Each poin
 
 - **`magic_backspace` / `magic_space` (mod-morph)**: QMK keycode processing is global — can't scope a morph to a specific physical key without hardcoding matrix positions. Left out intentionally. → [Mod-morph decision](./IMPLEMENTATION.md#mod-morph-magic_backspacemagic_space)
 
-- **`sym_shift_altgr` (Shift→AltGr on Sym key)**: Would require reimplementing one-shot layer + shift detection as a custom keycode. Ergol users can still access AltGr via `KC_RALT` on nav layers. → [sym_shift_altgr](./IMPLEMENTATION.md#sym_shift_altgr-shiftaltgr-morph)
-
 - **Insecable space (`LS(SPACE)` on nav layers)**: `LT()` only accepts basic keycodes, and the base layer space shares the same keycode — no way to distinguish which layer the tap came from. → [Insecable space](./IMPLEMENTATION.md#insecable-space)
 
 - **`C_AL_LOCK` (screen lock on FunMedia)**: HID consumer usage not available in `*_T()` keycodes. Position uses plain `KC_RGUI` instead. → [C_AL_LOCK](./IMPLEMENTATION.md#function-layer-c_al_lock-screen-lock)
@@ -23,6 +21,8 @@ Quick reference of implementation choices that may warrant discussion. Each poin
 ### Custom keycodes
 
 - **`LSK_RALT` reimplements ZMK's `EZ_LSK(RALT)`.** Returns to base layer + sticky AltGr. Manual tap/hold detection via static flag. → [EZ_LSK(RALT)](./IMPLEMENTATION.md#ez_lskralt-sticky-altgr-on-base-layer)
+
+- **`sym_shift_altgr` intercepts `OSL(_symbols)` in `process_record_user`.** With Shift active and no Ctrl/GUI/LAlt, the base layer's right tuck gives Shift+AltGr instead of `symbols`. A held morph holds AltGr plus a pending one-shot Shift; a physically held Shift is left to its own key. → [sym_shift_altgr](./IMPLEMENTATION.md#sym_shift_altgr-shiftaltgr-morph)
 
 ### Approximations
 

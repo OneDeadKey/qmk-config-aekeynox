@@ -235,6 +235,38 @@ static void shift_caps_release(void) {
     shift_caps_held = false;
 }
 
+#ifdef SYM_SHIFT_ALTGR
+// sym_shift_altgr: with Shift active (held or one-shot) and no Ctrl, GUI or
+// LAlt, the base layer's OSL(_symbols) becomes Shift+AltGr instead: one-shot on
+// tap, held while the key is held. The NumLock layer's OSL(_symbols) stays plain.
+static bool    sym_altgr_active    = false;
+static uint8_t sym_altgr_held_mods = 0;
+
+static bool sym_altgr_morphs(keyrecord_t *record) {
+    const uint8_t mods = get_mods() | get_oneshot_mods();
+    return (mods & MOD_MASK_SHIFT) && !(mods & (MOD_MASK_CTRL | MOD_MASK_GUI | MOD_BIT(KC_LALT))) && layer_switch_get_layer(record->event.key) == _base;
+}
+
+static void sym_altgr_press(keyrecord_t *record) {
+    sym_altgr_active = true;
+    if (record->tap.count) {
+        add_oneshot_mods(MOD_BIT(KC_LSFT) | MOD_BIT(KC_RALT));
+        return;
+    }
+    // A held Shift stays with its own key; a one-shot Shift is held with AltGr.
+    const uint8_t oneshot_shift = get_oneshot_mods() & MOD_MASK_SHIFT;
+    del_oneshot_mods(oneshot_shift);
+    sym_altgr_held_mods = MOD_BIT(KC_RALT) | oneshot_shift;
+    register_mods(sym_altgr_held_mods);
+}
+
+static void sym_altgr_release(void) {
+    unregister_unpinned_mods(sym_altgr_held_mods);
+    sym_altgr_held_mods = 0;
+    sym_altgr_active    = false;
+}
+#endif
+
 bool process_record_user(uint16_t keycode, keyrecord_t *record) {
     if (record->event.pressed) {
         // Track whether another key was pressed while LSK_RALT is held
@@ -269,6 +301,12 @@ bool process_record_user(uint16_t keycode, keyrecord_t *record) {
                 lsk_ralt_held = true;
                 lsk_ralt_used = false;
                 return false;
+#ifdef SYM_SHIFT_ALTGR
+            case RTHUMB_TUCK:
+                if (!sym_altgr_morphs(record)) { break; }
+                sym_altgr_press(record);
+                return false;
+#endif
         }
     } else {
         switch (keycode) {
@@ -278,6 +316,12 @@ bool process_record_user(uint16_t keycode, keyrecord_t *record) {
                 if (!lsk_ralt_used) { set_oneshot_mods(MOD_BIT(KC_RALT)); }
                 lsk_ralt_held = false;
                 return false;
+#ifdef SYM_SHIFT_ALTGR
+            case RTHUMB_TUCK:
+                if (!sym_altgr_active) { break; }
+                sym_altgr_release();
+                return false;
+#endif
         }
     }
 

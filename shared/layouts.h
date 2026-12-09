@@ -468,6 +468,107 @@
                   LT1, LT2, LT3,                                   RT3, RT2, RT1,\
         ODK_EXT_THUMB_OUT_R, ODK_EXT_THUMB_FAR_R, ODK_EXT_THUMB_FAR_EXT_R\
     )
+//  ──< Ergodox: 5 rows + 6 thumbs per side (76 keys) >──
+//  LT1 sits on the bottom row, below the index column, and is pressed by
+//  tucking the thumb. LT2 / LT3 sit on the 2u keys.
+//
+//  11 keys per side lie outside the Selenium grid: 3 inner-column keys (top,
+//  middle, bottom), 4 bottom-row keys and 4 thumb-cluster keys (2 on top,
+//  1 in the middle, 1 at the bottom), numbered from the outer edge.
+//  They default to KC_NO. Override in options.h, e.g.:
+//    #define ODK_EXT_INNER_LT     KC_LBRC  // left  inner column, top
+//    #define ODK_EXT_BOTTOM_R1    KC_RGHT  // right bottom row, outermost
+//    #define ODK_EXT_THUMB_TOP_L1 KC_LCTL  // left  thumb cluster, top outer
+//
+//  Upper row: carries the UR_* and defaults to a num row.
+#elif defined(ONEDEADKEY_LAYOUT_ergodox_pretty)
+
+#ifndef ODK_EXT_INNER_LT
+#    define ODK_EXT_INNER_LT KC_NO
+#endif
+#ifndef ODK_EXT_INNER_LM
+#    define ODK_EXT_INNER_LM KC_NO
+#endif
+#ifndef ODK_EXT_INNER_LB
+#    define ODK_EXT_INNER_LB KC_NO
+#endif
+#ifndef ODK_EXT_INNER_RT
+#    define ODK_EXT_INNER_RT KC_NO
+#endif
+#ifndef ODK_EXT_INNER_RM
+#    define ODK_EXT_INNER_RM KC_NO
+#endif
+#ifndef ODK_EXT_INNER_RB
+#    define ODK_EXT_INNER_RB KC_NO
+#endif
+
+#ifndef ODK_EXT_BOTTOM_L1
+#    define ODK_EXT_BOTTOM_L1 KC_NO
+#endif
+#ifndef ODK_EXT_BOTTOM_L2
+#    define ODK_EXT_BOTTOM_L2 KC_NO
+#endif
+#ifndef ODK_EXT_BOTTOM_L3
+#    define ODK_EXT_BOTTOM_L3 KC_NO
+#endif
+#ifndef ODK_EXT_BOTTOM_L4
+#    define ODK_EXT_BOTTOM_L4 KC_NO
+#endif
+#ifndef ODK_EXT_BOTTOM_R1
+#    define ODK_EXT_BOTTOM_R1 KC_NO
+#endif
+#ifndef ODK_EXT_BOTTOM_R2
+#    define ODK_EXT_BOTTOM_R2 KC_NO
+#endif
+#ifndef ODK_EXT_BOTTOM_R3
+#    define ODK_EXT_BOTTOM_R3 KC_NO
+#endif
+#ifndef ODK_EXT_BOTTOM_R4
+#    define ODK_EXT_BOTTOM_R4 KC_NO
+#endif
+
+#ifndef ODK_EXT_THUMB_TOP_L1
+#    define ODK_EXT_THUMB_TOP_L1 KC_NO
+#endif
+#ifndef ODK_EXT_THUMB_TOP_L2
+#    define ODK_EXT_THUMB_TOP_L2 KC_NO
+#endif
+#ifndef ODK_EXT_THUMB_TOP_R1
+#    define ODK_EXT_THUMB_TOP_R1 KC_NO
+#endif
+#ifndef ODK_EXT_THUMB_TOP_R2
+#    define ODK_EXT_THUMB_TOP_R2 KC_NO
+#endif
+
+#ifndef ODK_EXT_THUMB_MID_L
+#    define ODK_EXT_THUMB_MID_L KC_NO
+#endif
+#ifndef ODK_EXT_THUMB_BOT_L
+#    define ODK_EXT_THUMB_BOT_L KC_NO
+#endif
+#ifndef ODK_EXT_THUMB_MID_R
+#    define ODK_EXT_THUMB_MID_R KC_NO
+#endif
+#ifndef ODK_EXT_THUMB_BOT_R
+#    define ODK_EXT_THUMB_BOT_R KC_NO
+#endif
+
+
+#define SELENIUM_LAYOUT(\
+        LOUT1, L21, L22, L23, L24, L25,     R21, R22, R23, R24, R25, ROUT1,\
+        LOUT2, L31, L32, L33, L34, L35,     R31, R32, R33, R34, R35, ROUT2,\
+        LOUT3, L41, L42, L43, L44, L45,     R41, R42, R43, R44, R45, ROUT3,\
+                         LT1, LT2, LT3,     RT3, RT2, RT1\
+    ) LAYOUT_ergodox_pretty(\
+        UR_OL,             UR_1,              UR_2,              UR_3,              UR_4, UR_5, ODK_EXT_INNER_LT,    ODK_EXT_INNER_RT, UR_6, UR_7, UR_8,              UR_9,              UR_0,              UR_OR,\
+        LOUT1,             L21,               L22,               L23,               L24,  L25,  ODK_EXT_INNER_LM,    ODK_EXT_INNER_RM, R21,  R22,  R23,               R24,               R25,               ROUT1,\
+        LOUT2,             L31,               L32,               L33,               L34,  L35,                                         R31,  R32,  R33,               R34,               R35,               ROUT2,\
+        LOUT3,             L41,               L42,               L43,               L44,  L45,  ODK_EXT_INNER_LB,    ODK_EXT_INNER_RB, R41,  R42,  R43,               R44,               R45,               ROUT3,\
+        ODK_EXT_BOTTOM_L1, ODK_EXT_BOTTOM_L2, ODK_EXT_BOTTOM_L3, ODK_EXT_BOTTOM_L4, LT1,                                                     RT1,  ODK_EXT_BOTTOM_R4, ODK_EXT_BOTTOM_R3, ODK_EXT_BOTTOM_R2, ODK_EXT_BOTTOM_R1,\
+                                                                      ODK_EXT_THUMB_TOP_L1, ODK_EXT_THUMB_TOP_L2,    ODK_EXT_THUMB_TOP_R2, ODK_EXT_THUMB_TOP_R1,\
+                                                                                             ODK_EXT_THUMB_MID_L,    ODK_EXT_THUMB_MID_R,\
+                                                                            LT2,  LT3,       ODK_EXT_THUMB_BOT_L,    ODK_EXT_THUMB_BOT_R,       RT3,  RT2\
+    )
 
 #else
 #    error "Your keyboard appears unsupported — open an issue on GitHub to propose an implementation or ask the team for support."
